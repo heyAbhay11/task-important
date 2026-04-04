@@ -1,6 +1,8 @@
 import express from 'express';
 import authRouter from './src/routes/auth.routes.js';
 import itemRouter from "./src/routes/item.routes.js"
+import graphRouter from "../backend/src/routes/graph.routes.js"
+import seachRouter from "../backend/src/routes/search.routes.js"
 import cors from "cors"
 import helmet from "helmet"
 import morgan from "morgan"
@@ -39,6 +41,14 @@ app.get('/health', (req, res) => {
 app.use("/api/auth", authRouter)
 // Item Routes
 app.use("/api/item",itemRouter)
+// seachRouter
+app.use("/api/search",seachRouter)
+// graphRouter
+app.use("/api/graph",graphRouter)
+
+
+
+
 
 // Errors Middelwares
 app.use(errorMiddleware.notFound);

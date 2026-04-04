@@ -1,4 +1,4 @@
-import openai from ("../config/openai");
+import openai from "../config/openai.js";
 
 //  Generate tags and summary from content
 const generateTagsAndSummary = async (title, content, type) => {
